@@ -37,6 +37,8 @@ dependencies:
   flutter_bloc: ^9.1.1
   dio: ^5.9.2
   conditional_builder_null_safety: ^0.0.6
+  smooth_page_indicator: ^2.0.1
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:
