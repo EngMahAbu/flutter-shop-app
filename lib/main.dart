@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop_app/modules/on_boarding/on_boarding_screen.dart';
+import 'package:shop_app/layout/home_page.dart';
 import 'package:shop_app/shared/styles/themes.dart';
 
 void main() {
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,
-      home: OnBoardingScreen(),
+      home: HomePage(),
     );
   }
 }

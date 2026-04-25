@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop_app/layout/home_page.dart';
 import 'package:shop_app/models/page_view_model.dart';
+import 'package:shop_app/modules/login/login_screen.dart';
 import 'package:shop_app/shared/components/components.dart';
 import 'package:shop_app/shared/styles/colors.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -43,7 +43,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           InkWell(
             child: Text('SKIP', style: TextStyle(color: defaultColor)),
             onTap: () {
-              navigateToAndRemove(context, HomePage());
+              navigateToAndRemove(context, LoginScreen());
             },
           ),
         ],
@@ -89,7 +89,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (isLastPage) {
-            navigateToAndRemove(context, HomePage());
+            navigateToAndRemove(context, LoginScreen());
           }
           pageViewController.nextPage(
             duration: Duration(milliseconds: 750),

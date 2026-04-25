@@ -29,3 +29,30 @@ void navigateToAndRemove(BuildContext context, Widget targetPage) {
     (route) => false,
   );
 }
+
+Widget formField({
+  required String label,
+  IconData? prefixIcon,
+  IconData? suffixIcon,
+  Function? onSuffixIconTapped,
+  TextInputType? inputType,
+  bool isPassword = false,
+  TextEditingController? controller,
+  Function(String?)? validator,
+  Function(String?)? onSubmit,
+}) => TextFormField(
+  controller: controller,
+  decoration: InputDecoration(
+    border: OutlineInputBorder(),
+    prefixIcon: Icon(prefixIcon),
+    suffixIcon: InkWell(
+      onTap: () => onSuffixIconTapped?.call(),
+      child: Icon(suffixIcon),
+    ),
+    labelText: label,
+  ),
+  onFieldSubmitted: (value) => onSubmit?.call(value),
+  obscureText: isPassword,
+  validator: (value) => validator?.call(value),
+  keyboardType: inputType,
+);
