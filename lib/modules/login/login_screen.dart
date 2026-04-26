@@ -10,85 +10,130 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // LoginCubit cubit = LoginCubit.get(context);
     TextEditingController emailFieldController = TextEditingController();
     TextEditingController passwordFieldController = TextEditingController();
+    GlobalKey<FormState> formKey = GlobalKey();
 
     return BlocProvider(
       create: (context) => LoginCubit(),
       child: BlocConsumer<LoginCubit, LoginStates>(
-        listener: (context, state) {},
-        builder: (context, state) => Scaffold(
-          appBar: AppBar(),
-          body: Padding(
-            padding: const EdgeInsets.all(25),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Login',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                Text(
-                  'Login now to see our exclusive offers!',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                SizedBox(height: 20),
-                formField(
-                  label: 'Email Address',
-                  prefixIcon: Icons.email_outlined,
-                  validator: (value) {
-                    return (value == null || value.isEmpty)
-                        ? 'an email is required'
-                        : null;
-                  },
-                  inputType: TextInputType.emailAddress,
-                  controller: emailFieldController,
-                ),
-                SizedBox(height: 20),
-                formField(
-                  label: 'Password',
-                  prefixIcon: Icons.lock_outline,
-                  suffixIcon: Icons.visibility_outlined,
-                  validator: (value) {
-                    return (value == null || value.isEmpty)
-                        ? 'a password is required too!'
-                        : null;
-                  },
-                  inputType: TextInputType.visiblePassword,
-                  isPassword: true,
-                  onSuffixIconTapped: () {},
-                  onSubmit: (value) {},
-                  controller: passwordFieldController,
-                ),
-                SizedBox(height: 20),
-                Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(color: Colors.blue),
-                  child: TextButton(
-                    onPressed: () {},
-                    child: Text('Login', style: TextStyle(color: Colors.white)),
-                  ),
-                ),
-                SizedBox(height: 30),
-                Row(
+        listener: (context, state) {
+          if (state is LoginSuccessState) {
+            showToast(
+              message: 'Welcome ${state.response.user.name}!',
+              backgroundColor: Colors.green,
+            );
+          } else if (state is LoginErrorState) {
+            showToast(
+              message: state.errorMessage ?? state.response.message,
+              backgroundColor: Colors.red,
+            );
+          }
+        },
+
+        builder: (context, state) {
+          LoginCubit cubit = LoginCubit.get(context);
+
+          return Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(25),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Don\'t have an account?'),
-                    TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        'Register',
-                        style: TextStyle(color: Colors.blue),
+                    Text(
+                      'Login',
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
                       ),
+                    ),
+                    Text(
+                      'Login now to see our exclusive offers!',
+                      style: TextStyle(color: Colors.grey, fontSize: 16),
+                    ),
+                    SizedBox(height: 20),
+                    formField(
+                      label: 'Email Address',
+                      prefixIcon: Icons.email_outlined,
+                      validator: (value) {
+                        return (value == null || value.isEmpty)
+                            ? 'an email is required'
+                            : null;
+                      },
+                      inputType: TextInputType.emailAddress,
+                      controller: emailFieldController,
+                    ),
+                    SizedBox(height: 20),
+                    formField(
+                      label: 'Password',
+                      prefixIcon: Icons.lock_outline,
+                      suffixIcon: Icons.visibility_outlined,
+                      validator: (value) {
+                        return (value == null || value.isEmpty)
+                            ? 'a password is required too!'
+                            : null;
+                      },
+                      inputType: TextInputType.visiblePassword,
+                      hidePassword: cubit.hidePassword,
+                      onSuffixIconTapped: () {
+                        cubit.togglePassword();
+                      },
+                      onSubmit: (value) {
+                        if (formKey.currentState != null &&
+                            !formKey.currentState!.validate()) {
+                          return;
+                        }
+                        cubit.loginUser(
+                          emailFieldController.text,
+                          passwordFieldController.text,
+                        );
+                      },
+                      controller: passwordFieldController,
+                    ),
+                    SizedBox(height: 20),
+                    Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(color: Colors.deepOrange),
+                      child: TextButton(
+                        onPressed: () {
+                          if (formKey.currentState != null &&
+                              !formKey.currentState!.validate()) {
+                            return;
+                          }
+                          cubit.loginUser(
+                            emailFieldController.text,
+                            passwordFieldController.text,
+                          );
+                        },
+                        child: Text(
+                          'Login',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 30),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('Don\'t have an account?'),
+                        TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            'Register',
+                            style: TextStyle(color: Colors.deepOrange),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

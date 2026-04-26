@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shop_app/models/page_view_model.dart';
 
 Widget pageViewItemBuilder(BuildContext context, PageViewModel pageView) =>
@@ -36,7 +37,7 @@ Widget formField({
   IconData? suffixIcon,
   Function? onSuffixIconTapped,
   TextInputType? inputType,
-  bool isPassword = false,
+  bool hidePassword = false,
   TextEditingController? controller,
   Function(String?)? validator,
   Function(String?)? onSubmit,
@@ -45,14 +46,35 @@ Widget formField({
   decoration: InputDecoration(
     border: OutlineInputBorder(),
     prefixIcon: Icon(prefixIcon),
-    suffixIcon: InkWell(
-      onTap: () => onSuffixIconTapped?.call(),
-      child: Icon(suffixIcon),
-    ),
+    suffixIcon: (suffixIcon != null)
+        ? InkWell(
+            onTap: () => onSuffixIconTapped?.call(),
+            child: Icon(suffixIcon),
+          )
+        : null,
     labelText: label,
   ),
   onFieldSubmitted: (value) => onSubmit?.call(value),
-  obscureText: isPassword,
+  obscureText: hidePassword,
   validator: (value) => validator?.call(value),
   keyboardType: inputType,
 );
+
+void showToast({
+  required String message,
+  Color textColor = Colors.white,
+  double textSize = 16.0,
+  Color backgroundColor = Colors.red,
+  ToastGravity position = ToastGravity.BOTTOM,
+  Toast duration = Toast.LENGTH_SHORT,
+}) {
+  Fluttertoast.showToast(
+    msg: message,
+    toastLength: duration,
+    gravity: position,
+    timeInSecForIosWeb: 1,
+    backgroundColor: backgroundColor,
+    textColor: textColor,
+    fontSize: textSize,
+  );
+}

@@ -39,6 +39,7 @@ dependencies:
   conditional_builder_null_safety: ^0.0.6
   smooth_page_indicator: ^2.0.1
   shared_preferences: ^2.5.5
+  fluttertoast: ^9.0.0
 
 dev_dependencies:
   flutter_test:
