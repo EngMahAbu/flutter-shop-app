@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:shop_app/models/page_view_model.dart';
 import 'package:shop_app/modules/login/login_screen.dart';
 import 'package:shop_app/shared/components/components.dart';
+import 'package:shop_app/shared/components/constants.dart';
+import 'package:shop_app/shared/network/local/shared_preferences_helper.dart';
 import 'package:shop_app/shared/styles/colors.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -43,6 +45,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           InkWell(
             child: Text('SKIP', style: TextStyle(color: defaultColor)),
             onTap: () {
+              SharedPreferencesHelper.setData(
+                IS_ONBOARDING_SHOWN_KEY,
+                true,
+              ).catchError((error) {
+                throw 'error occurred while submitting onboarding shown status: ${error.toString()}';
+              });
               navigateToAndRemove(context, LoginScreen());
             },
           ),
@@ -89,6 +97,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (isLastPage) {
+            SharedPreferencesHelper.setData(
+              IS_ONBOARDING_SHOWN_KEY,
+              true,
+            ).catchError((error) {
+              throw 'error occurred while submitting onboarding shown status: ${error.toString()}';
+            });
             navigateToAndRemove(context, LoginScreen());
           }
           pageViewController.nextPage(

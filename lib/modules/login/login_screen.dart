@@ -1,8 +1,9 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shop_app/layout/home_page.dart';
 import 'package:shop_app/modules/login/cubit/login_cubit.dart';
 import 'package:shop_app/shared/components/components.dart';
-
 import 'cubit/login_states.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -23,6 +24,7 @@ class LoginScreen extends StatelessWidget {
               message: 'Welcome ${state.response.user.name}!',
               backgroundColor: Colors.green,
             );
+            navigateToAndRemove(context, HomePage());
           } else if (state is LoginErrorState) {
             showToast(
               message: state.errorMessage ?? state.response.message,
@@ -94,23 +96,28 @@ class LoginScreen extends StatelessWidget {
                       controller: passwordFieldController,
                     ),
                     SizedBox(height: 20),
-                    Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(color: Colors.deepOrange),
-                      child: TextButton(
-                        onPressed: () {
-                          if (formKey.currentState != null &&
-                              !formKey.currentState!.validate()) {
-                            return;
-                          }
-                          cubit.loginUser(
-                            emailFieldController.text,
-                            passwordFieldController.text,
-                          );
-                        },
-                        child: Text(
-                          'Login',
-                          style: TextStyle(color: Colors.white),
+                    ConditionalBuilder(
+                      condition: state is LoginLoadingState,
+                      builder: (context) =>
+                          Center(child: CircularProgressIndicator()),
+                      fallback: (context) => Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(color: Colors.deepOrange),
+                        child: TextButton(
+                          onPressed: () {
+                            if (formKey.currentState != null &&
+                                !formKey.currentState!.validate()) {
+                              return;
+                            }
+                            cubit.loginUser(
+                              emailFieldController.text,
+                              passwordFieldController.text,
+                            );
+                          },
+                          child: Text(
+                            'Login',
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                       ),
                     ),

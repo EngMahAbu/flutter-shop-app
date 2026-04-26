@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/models/login/login_error_response.dart';
 import 'package:shop_app/models/login/login_success_response.dart';
 import 'package:shop_app/modules/login/cubit/login_states.dart';
+import 'package:shop_app/shared/components/constants.dart';
+import 'package:shop_app/shared/network/local/shared_preferences_helper.dart';
 import 'package:shop_app/shared/network/remote/dio_helper.dart';
 
 class LoginCubit extends Cubit<LoginStates> {
@@ -21,6 +23,10 @@ class LoginCubit extends Cubit<LoginStates> {
     emit(LoginLoadingState());
     DioHelper.login(email, password)
         .then((response) {
+          SharedPreferencesHelper.setData(
+            USER_TOKEN_KEY,
+            response.data['token'],
+          );
           emit(LoginSuccessState(LoginSuccessResponse.fromMap(response.data)));
         })
         .catchError((error) {
