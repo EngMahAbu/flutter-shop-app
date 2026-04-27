@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 // Use Route API temporarily
 const String BASE_URL = 'https://ecommerce.routemisr.com/api/v1/';
 const String LOGIN_ENDPOINT_URL = 'auth/signin';
+const String ALL_PRODUCTS_ENDPOINT_URL = 'products';
 
 class DioHelper {
   static final dio = Dio(BaseOptions(baseUrl: BASE_URL,));
@@ -14,5 +15,9 @@ class DioHelper {
       LOGIN_ENDPOINT_URL,
       data: {'email': email, 'password': password},
     );
+  }
+
+  static Future<Response<dynamic>> getAllProducts() {
+    return dio.get(ALL_PRODUCTS_ENDPOINT_URL);
   }
 }

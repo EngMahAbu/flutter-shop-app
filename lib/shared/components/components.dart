@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shop_app/models/page_view_model.dart';
+import '../../models/products/product.dart';
 
 Widget pageViewItemBuilder(BuildContext context, PageViewModel pageView) =>
     Column(
@@ -78,3 +79,76 @@ void showToast({
     fontSize: textSize,
   );
 }
+
+Widget buildGridViewItem({required Product product, required Function onFavoriteClicked}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 4,
+    children: [
+      Stack(
+        alignment: AlignmentDirectional.bottomEnd,
+        children: [
+          Image(
+            width: double.infinity,
+            height: 250,
+            image: NetworkImage(product.imageCover),
+            fit: BoxFit.cover,
+          ),
+          if (product.priceAfterDiscount != null)
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 15),
+              color: Colors.red,
+              child: Text(
+                'Discount',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ),
+        ],
+      ),
+      SizedBox(
+        height: 40,
+        child: Text(
+          product.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
+      Container(
+        height: 50,
+        padding: EdgeInsets.symmetric(horizontal: 4),
+        child: Row(
+          children: [
+            if (product.priceAfterDiscount != null)
+              Text(
+                '\$${product.priceAfterDiscount}',
+                style: TextStyle(fontSize: 16, color: Colors.black),
+              ),
+            if (product.priceAfterDiscount != null) SizedBox(width: 10),
+            Text(
+              '\$${product.price}',
+              style: TextStyle(
+                fontSize: 16,
+                color: (product.priceAfterDiscount != null)
+                    ? Colors.grey
+                    : Colors.black,
+                decoration: (product.priceAfterDiscount != null)
+                    ? TextDecoration.lineThrough
+                    : TextDecoration.none,
+              ),
+            ),
+            Spacer(),
+            IconButton(
+              onPressed: () => onFavoriteClicked.call(),
+              icon: Icon(Icons.favorite_outline, color: Colors.grey),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
