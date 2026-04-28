@@ -5,6 +5,8 @@ import 'package:shop_app/layout/home_page.dart';
 import 'package:shop_app/modules/login/cubit/login_cubit.dart';
 import 'package:shop_app/modules/register/register_screen.dart';
 import 'package:shop_app/shared/components/components.dart';
+import 'package:shop_app/shared/components/constants.dart';
+import 'package:shop_app/shared/network/local/shared_preferences_helper.dart';
 import 'cubit/login_states.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -21,11 +23,23 @@ class LoginScreen extends StatelessWidget {
       child: BlocConsumer<LoginCubit, LoginStates>(
         listener: (context, state) {
           if (state is LoginSuccessState) {
-            showToast(
-              message: 'Welcome ${state.response.user.name}!',
-              backgroundColor: Colors.green,
-            );
-            navigateToAndRemove(context, HomePage());
+            // Save User Data for later retrieval, API doesn't provide
+            // a mechanism to get user data
+            SharedPreferencesHelper.setData(USER_DATA_LIST_KEY, [
+                  state.response.user.name,
+                  emailFieldController.text,
+                  'unavailable',
+                ])
+                .then((value) {
+                  showToast(
+                    message: 'Welcome ${state.response.user.name}!',
+                    backgroundColor: Colors.green,
+                  );
+                  navigateToAndRemove(context, HomePage());
+                })
+                .catchError((error) {
+                  throw 'error occurred while saving user data: ${error.toString()}';
+                });
           } else if (state is LoginErrorState) {
             showToast(
               message: state.errorMessage ?? state.response.message,

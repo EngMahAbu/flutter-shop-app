@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/layout/home_page.dart';
 import 'package:shop_app/shared/components/components.dart';
+import 'package:shop_app/shared/components/constants.dart';
+import 'package:shop_app/shared/network/local/shared_preferences_helper.dart';
 import 'cubit/register_cubit.dart';
 import 'cubit/register_states.dart';
 
@@ -24,11 +26,23 @@ class RegisterScreen extends StatelessWidget {
       child: BlocConsumer<RegisterCubit, RegisterStates>(
         listener: (context, state) {
           if (state is RegisterSuccessState) {
-            showToast(
-              message: 'Welcome ${state.response.user.name}!',
-              backgroundColor: Colors.green,
-            );
-            navigateToAndRemove(context, HomePage());
+            // Save User Data for later retrieval, API doesn't provide
+            // a mechanism to get user data
+            SharedPreferencesHelper.setData(USER_DATA_LIST_KEY, [
+                  nameFieldController.text,
+                  emailFieldController.text,
+                  phoneFieldController.text,
+                ])
+                .then((value) {
+                  showToast(
+                    message: 'Welcome ${state.response.user.name}!',
+                    backgroundColor: Colors.green,
+                  );
+                  navigateToAndRemove(context, HomePage());
+                })
+                .catchError((error) {
+                  throw 'error occurred while saving user data: ${error.toString()}';
+                });
           } else if (state is RegisterErrorState) {
             showToast(
               message: state.errorMessage ?? state.response.message,

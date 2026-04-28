@@ -40,3 +40,26 @@ class CategoriesGetAllLoadingState extends HomePageStates {}
 class CategoriesGetAllSuccessState extends HomePageStates {}
 
 class CategoriesGetAllErrorState extends HomePageStates {}
+
+// Profile
+class ProfileGetLoadingState extends HomePageStates {}
+
+class ProfileGetSuccessState extends HomePageStates {
+  final List<String> userData;
+
+  ProfileGetSuccessState(this.userData);
+}
+
+class ProfileGetErrorState extends HomePageStates {}
+
+class ProfileUpdateLoadingState extends HomePageStates {}
+
+class ProfileUpdateSuccessState extends HomePageStates {}
+
+class ProfileUpdateErrorState extends HomePageStates {}
+
+class ProfileLogoutLoadingState extends HomePageStates {}
+
+class ProfileLogoutSuccessState extends HomePageStates {}
+
+class ProfileLogoutErrorState extends HomePageStates {}

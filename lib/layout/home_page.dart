@@ -46,8 +46,8 @@ class HomePage extends StatelessWidget {
                   label: 'Favorites',
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(Icons.settings),
-                  label: 'Settings',
+                  icon: Icon(Icons.manage_accounts_outlined),
+                  label: 'Profile',
                 ),
               ],
               currentIndex: cubit.bottomNavIndex,

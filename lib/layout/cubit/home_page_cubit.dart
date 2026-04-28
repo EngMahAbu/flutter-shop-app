@@ -11,7 +11,7 @@ import '../../models/favorites/favorite_product.dart';
 import '../../modules/all_products/all_products_screen.dart';
 import '../../modules/categories/categories_screen.dart';
 import '../../modules/favorites/favorites_screen.dart';
-import '../../modules/settings/settings_screen.dart';
+import '../../modules/profile/profile_screen.dart';
 import '../../shared/components/constants.dart';
 import '../../shared/network/local/shared_preferences_helper.dart';
 
@@ -25,7 +25,7 @@ class HomePageCubit extends Cubit<HomePageStates> {
     AllProductsScreen(),
     CategoriesScreen(),
     FavoritesScreen(),
-    SettingsScreen(),
+    ProfileScreen(),
   ];
 
   List<Product> productsList = [];
@@ -99,13 +99,14 @@ class HomePageCubit extends Cubit<HomePageStates> {
 
     String? userToken = await SharedPreferencesHelper.getString(USER_TOKEN_KEY);
 
-    DioHelper.addToFavorites(userToken!, productId)
-        .then((response) {})
-        .catchError((error) {
-          productsList[index].isFavorite = false;
-          emit(ProductMarkedFavoriteErrorState());
-          throw 'error occurred while marking as favorite: ${error.toString()}';
-        });
+    DioHelper.addToFavorites(
+      userToken!,
+      productId,
+    ).then((response) {}).catchError((error) {
+      productsList[index].isFavorite = false;
+      emit(ProductMarkedFavoriteErrorState());
+      throw 'error occurred while marking as favorite: ${error.toString()}';
+    });
   }
 
   void removeProductFromFavorite(
@@ -124,11 +125,58 @@ class HomePageCubit extends Cubit<HomePageStates> {
             favoritesList.removeAt(indexInFavoriteList);
           }
           emit(ProductUnmarkedFavoriteSuccessState(''));
-    })
+        })
         .catchError((error) {
           productsList[index].isFavorite = true;
           emit(ProductUnmarkedFavoriteErrorState());
           throw 'error occurred while unmarking favorite: ${error.toString()}';
+        });
+  }
+
+  void getProfileInfo() async {
+    emit(ProfileGetLoadingState());
+    // Get Profile Info from cache as the used API doesn't provide this
+    await SharedPreferencesHelper.getStringList(USER_DATA_LIST_KEY)
+        .then((userInfoList) {
+          emit(ProfileGetSuccessState(userInfoList ?? []));
+        })
+        .catchError((error) {
+          emit(ProfileGetErrorState());
+          throw 'error occurred while retrieving user data: ${error.toString()}';
+        });
+  }
+
+  void updateProfileInfo(String name, String email, String phone) async {
+    emit(ProfileUpdateLoadingState());
+
+    String? userToken = await SharedPreferencesHelper.getString(USER_TOKEN_KEY);
+
+    DioHelper.updateProfile(userToken!, name, email, phone)
+        .then((response) async {
+          await SharedPreferencesHelper.setData(USER_DATA_LIST_KEY, [
+            name,
+            email,
+            phone,
+          ]);
+          emit(ProfileUpdateSuccessState());
+        })
+        .catchError((error) {
+          emit(ProfileUpdateErrorState());
+          throw 'error occurred while updating profile: ${error.toString()}';
+        });
+  }
+
+  void logout() {
+    emit(ProfileLogoutLoadingState());
+
+    SharedPreferencesHelper.removeData(USER_TOKEN_KEY)
+        .then((response) async {
+          await SharedPreferencesHelper.removeData(USER_DATA_LIST_KEY);
+          emit(ProfileLogoutSuccessState());
+        })
+        .catchError((error) {
+          emit(ProfileLogoutErrorState());
+          throw 'error occurred while logging out: ${error.toString()}';
         });
   }
 }
