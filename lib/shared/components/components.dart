@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shop_app/models/page_view_model.dart';
+import '../../models/categories/category.dart';
 import '../../models/products/product.dart';
 
 Widget pageViewItemBuilder(BuildContext context, PageViewModel pageView) =>
@@ -80,7 +81,10 @@ void showToast({
   );
 }
 
-Widget buildGridViewItem({required Product product, required Function onFavoriteClicked}) {
+Widget buildGridViewItem({
+  required Product product,
+  required Function onFavoriteClicked,
+}) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 4,
@@ -152,3 +156,20 @@ Widget buildGridViewItem({required Product product, required Function onFavorite
   );
 }
 
+Widget categoryItemBuilder(Category category) => Row(
+  children: [
+    Image(
+      image: NetworkImage(category.image),
+      height: 100,
+      width: 100,
+      fit: BoxFit.cover,
+    ),
+    SizedBox(width: 10),
+    Text(
+      category.name,
+      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+    ),
+    Spacer(),
+    Icon(Icons.arrow_forward_ios, color: Colors.black),
+  ],
+);
