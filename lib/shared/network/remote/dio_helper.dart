@@ -7,6 +7,7 @@ const String BASE_URL = 'https://ecommerce.routemisr.com/api/v1/';
 const String LOGIN_ENDPOINT_URL = 'auth/signin';
 const String ALL_PRODUCTS_ENDPOINT_URL = 'products';
 const String ALL_CATEGORIES_ENDPOINT_URL = 'categories';
+const String FAVORITES_ENDPOINT_URL = 'wishlist';
 
 class DioHelper {
   static final dio = Dio(BaseOptions(baseUrl: BASE_URL,));
@@ -24,5 +25,33 @@ class DioHelper {
 
   static Future<Response<dynamic>> getAllCategories() {
     return dio.get(ALL_CATEGORIES_ENDPOINT_URL);
+  }
+
+  static Future<Response<dynamic>> addToFavorites(
+    String userToken,
+    String productId,
+  ) {
+    return dio.post(
+      FAVORITES_ENDPOINT_URL,
+      options: Options(headers: {'token': userToken}),
+      data: {'productId': productId},
+    );
+  }
+
+  static Future<Response<dynamic>> removeFromFavorites(
+    String userToken,
+    String productId,
+  ) {
+    return dio.delete(
+      '$FAVORITES_ENDPOINT_URL/$productId',
+      options: Options(headers: {'token': userToken}),
+    );
+  }
+
+  static Future<Response<dynamic>> getFavorites(String userToken) {
+    return dio.get(
+      FAVORITES_ENDPOINT_URL,
+      options: Options(headers: {'token': userToken}),
+    );
   }
 }

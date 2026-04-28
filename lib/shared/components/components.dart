@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shop_app/models/page_view_model.dart';
+import 'package:shop_app/shared/styles/colors.dart';
 import '../../models/categories/category.dart';
+import '../../models/favorites/favorite_product.dart';
 import '../../models/products/product.dart';
 
 Widget pageViewItemBuilder(BuildContext context, PageViewModel pageView) =>
@@ -83,7 +85,7 @@ void showToast({
 
 Widget buildGridViewItem({
   required Product product,
-  required Function onFavoriteClicked,
+  required Function() onFavoriteClicked,
 }) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,8 +148,11 @@ Widget buildGridViewItem({
             ),
             Spacer(),
             IconButton(
-              onPressed: () => onFavoriteClicked.call(),
-              icon: Icon(Icons.favorite_outline, color: Colors.grey),
+              onPressed: () =>
+                  onFavoriteClicked.call(),
+              icon: product.isFavorite
+                  ? Icon(Icons.favorite, color: defaultColor)
+                  : Icon(Icons.favorite_outline, color: Colors.grey),
             ),
           ],
         ),
@@ -173,3 +178,85 @@ Widget categoryItemBuilder(Category category) => Row(
     Icon(Icons.arrow_forward_ios, color: Colors.black),
   ],
 );
+
+Widget buildFavoriteItem({
+  required FavoriteProduct product,
+  required Function() onFavoriteClicked,
+}) {
+  return Container(
+    height: 150,
+    padding: EdgeInsets.symmetric(horizontal: 4),
+    child: Row(
+      children: [
+        Stack(
+          alignment: AlignmentDirectional.bottomEnd,
+          children: [
+            Image(
+              width: 150,
+              height: 150,
+              image: NetworkImage(product.imageCover),
+              fit: BoxFit.cover,
+            ),
+            if (product.priceAfterDiscount != null)
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 15),
+                color: Colors.red,
+                child: Text(
+                  'Discount',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
+          ],
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                product.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 20),
+              Row(
+                children: [
+                  if (product.priceAfterDiscount != null)
+                    Text(
+                      '\$${product.priceAfterDiscount}',
+                      style: TextStyle(fontSize: 16, color: Colors.black),
+                    ),
+                  if (true) SizedBox(width: 10),
+                  Text(
+                    '\$${product.price}',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: (product.priceAfterDiscount != null)
+                          ? Colors.grey
+                          : Colors.black,
+                      decoration: (product.priceAfterDiscount != null)
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
+                    ),
+                  ),
+                  Spacer(),
+                  IconButton(
+                    onPressed: () {
+                      onFavoriteClicked.call();
+                    },
+                    icon: Icon(Icons.favorite, color: defaultColor),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}

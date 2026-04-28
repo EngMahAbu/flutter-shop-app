@@ -23,7 +23,11 @@ class AllProductsScreen extends StatelessWidget {
           (index) => buildGridViewItem(
             product: cubit.productsList[index],
             onFavoriteClicked: () {
-              showToast(message: 'Clicked', backgroundColor: Colors.green);
+              if (cubit.productsList[index].isFavorite) {
+                cubit.removeProductFromFavorite(cubit.productsList[index].id, index);
+              } else {
+                cubit.addProductToFavorite(cubit.productsList[index].id, index);
+              }
             },
           ),
         ),

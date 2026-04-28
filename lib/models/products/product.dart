@@ -16,6 +16,7 @@ class Product {
   late final dynamic ratingsAverage;
   late final String createdAt;
   late final String updatedAt;
+  late bool isFavorite;
 
   Product.fromJson(Map<String, dynamic> jsonMap) {
     sold = jsonMap['sold'];
@@ -35,6 +36,7 @@ class Product {
     ratingsAverage = jsonMap['ratingsAverage'];
     createdAt = jsonMap['createdAt'];
     updatedAt = jsonMap['updatedAt'];
+    isFavorite = false;
   }
 
   static List<Product> mapList(List<dynamic> jsonList) {
