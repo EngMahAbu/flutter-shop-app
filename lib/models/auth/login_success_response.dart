@@ -1,11 +1,11 @@
-import 'package:shop_app/models/login/user.dart';
+import 'package:shop_app/models/auth/user.dart';
 
-class LoginSuccessResponse {
+class AuthSuccessResponse {
   String message = '';
   User user = User();
   String token = '';
 
-  LoginSuccessResponse.fromMap(Map<String, dynamic> jsonMap) {
+  AuthSuccessResponse.fromMap(Map<String, dynamic> jsonMap) {
     message = jsonMap['message'];
     user = User.fromMap(jsonMap['user']);
     token = jsonMap['token'];

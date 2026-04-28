@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/layout/home_page.dart';
 import 'package:shop_app/modules/login/cubit/login_cubit.dart';
+import 'package:shop_app/modules/register/register_screen.dart';
 import 'package:shop_app/shared/components/components.dart';
 import 'cubit/login_states.dart';
 
@@ -127,7 +128,9 @@ class LoginScreen extends StatelessWidget {
                       children: [
                         Text('Don\'t have an account?'),
                         TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            navigateTo(context, RegisterScreen());
+                          },
                           child: Text(
                             'Register',
                             style: TextStyle(color: Colors.deepOrange),
